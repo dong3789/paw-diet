@@ -23,7 +23,7 @@ async function state(page: Page): Promise<State> {
 }
 
 async function onboard(page: Page, species: 'dog' | 'cat') {
-  await page.goto('/')
+  await page.goto('')
   await page.getByTestId(`species-${species}`).click()
   await page.getByTestId('fill-example').click()
   await page.getByTestId('onboard-next').click()

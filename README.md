@@ -96,6 +96,12 @@ npm run test:e2e
 2. **관문 3갈래** — 유지(점검 퀘스트 2개) · 증가(원인 찾기 1개) · 급격 감량 경고
 3. **고양이 분기** — 단계 폭 0.05kg, RER 220kcal, 지방간 안내, 관문 날짜 전 잠금
 
+배포된 사이트를 그대로 검증하려면:
+
+```bash
+BASE_URL=https://dong3789.github.io/paw-diet/ npx playwright test
+```
+
 테스트는 `screenshots/`에 모바일(430×932) 화면을 남깁니다.
 
 ## 배포
