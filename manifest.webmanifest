@@ -1,0 +1,17 @@
+{
+  "name": "댕냥이어트 — 강아지·고양이 다이어트 마을",
+  "short_name": "댕냥이어트",
+  "description": "merge로 밥그릇을 모아 마을을 꾸미고, 주 1회 체중 관문으로 새 구역을 여는 반려동물 다이어트 게임.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F0",
+  "theme_color": "#FAF7F0",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
