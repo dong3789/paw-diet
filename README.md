@@ -98,6 +98,12 @@ npm run test:e2e
 
 테스트는 `screenshots/`에 모바일(430×932) 화면을 남깁니다.
 
+## 배포
+
+- 라이브: <https://dong3789.github.io/paw-diet/> — GitHub Pages, `gh-pages` 브랜치 `/` 경로
+- `npm run build` 후 `dist` 내용을 `gh-pages` 브랜치로 올리면 반영됩니다.
+- GitHub Actions 배포로 바꾸려면 [`docs/deploy-workflow.yml.example`](docs/deploy-workflow.yml.example)을 `.github/workflows/deploy.yml`로 옮기고 Settings → Pages → Source를 `GitHub Actions`로 지정하세요. (현재 연결된 GitHub 앱에 `workflows` 권한이 없어 브랜치 배포를 씁니다.)
+
 ## 폴더 구조
 
 ```
