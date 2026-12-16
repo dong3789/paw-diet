@@ -1,4 +1,4 @@
-import { ECON, ORDER_CHAINS, RESIDENTS, SPECIES } from './config'
+import { ECON, ORDER_CHAINS, ORDER_LINES, RESIDENTS, SPECIES } from './config'
 import type {
   ChainId,
   GateKind,
@@ -274,7 +274,8 @@ export function rollGenerator(chain: ChainId): MergeItem {
 export function makeOrder(state: GameState, practice: boolean): Order {
   const pet = state.pet!
   const stageIndex = state.stage?.index ?? 0
-  const resident = RESIDENTS[Math.floor(Math.random() * RESIDENTS.length)]
+  const pool = RESIDENTS[state.pet!.species]
+  const resident = pool[Math.floor(Math.random() * pool.length)]
   const chain = ORDER_CHAINS[Math.floor(Math.random() * ORDER_CHAINS.length)]
   const roll = Math.random()
 
@@ -291,7 +292,8 @@ export function makeOrder(state: GameState, practice: boolean): Order {
   }
   if (practice) bowls = ECON.practiceBowls
 
-  const line = pet.species === 'cat' ? resident.cat : resident.dog
+  const lines = ORDER_LINES[chain][pet.species]
+  const line = lines[Math.floor(Math.random() * lines.length)]
   return {
     id: uid('od'),
     resident: resident.name,

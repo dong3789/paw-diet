@@ -214,14 +214,41 @@ export const TAGS: Record<TagId, { label: string; emoji: string; notice: string;
 
 export const TAG_ORDER: TagId[] = ['renal', 'joint', 'endocrine', 'heart', 'senior']
 
-export const RESIDENTS: { name: string; emoji: string; dog: string; cat: string }[] = [
-  { name: '콩이', emoji: '🐕', dog: '공원 소풍 가려고 건강한 한 끼가 필요해요.', cat: '햇살 마당에 초대할 간식이 필요해요.' },
-  { name: '보리', emoji: '🐩', dog: '비 온 뒤 산책길 지도를 잃어버렸어요.', cat: '창가 자리를 옮기고 싶어요. 사냥 지도가 필요해요.' },
-  { name: '두부', emoji: '🐈', dog: '마을 벤치에 앉을 사람을 기다리고 있어요.', cat: '캣타워 위에서 볼 풍경을 준비 중이에요.' },
-  { name: '호두', emoji: '🐕‍🦺', dog: '채소 바구니를 들고 장 보러 갈래요.', cat: '캣그라스 화분을 놓고 싶어요.' },
-  { name: '말랑', emoji: '🐈‍⬛', dog: '물그릇을 새로 놓을 자리를 찾고 있어요.', cat: '흐르는 물컵을 한 번 써 보고 싶어요.' },
-  { name: '단추', emoji: '🐕', dog: '가로등이 켜지면 산책 나갈 거예요.', cat: '밤에 놀이길을 달려 볼 거예요.' },
-]
+export const RESIDENTS: Record<Species, { name: string; emoji: string }[]> = {
+  dog: [
+    { name: '콩이', emoji: '🐕' },
+    { name: '보리', emoji: '🐩' },
+    { name: '호두', emoji: '🐕‍🦺' },
+    { name: '단추', emoji: '🐶' },
+    { name: '두부', emoji: '🦮' },
+  ],
+  cat: [
+    { name: '말랑', emoji: '🐈' },
+    { name: '모카', emoji: '🐈‍⬛' },
+    { name: '치즈', emoji: '🐱' },
+    { name: '솜이', emoji: '😺' },
+  ],
+}
+
+/** 주문 사연은 요구 아이템(체인)과 맞춰 쓴다. */
+export const ORDER_LINES: Record<ChainId, Record<Species, string[]>> = {
+  food: {
+    dog: ['공원 소풍 가려고 건강한 한 끼를 준비하고 있어요.', '오늘은 내 밥그릇이 딱 맞았으면 좋겠어요.'],
+    cat: ['저녁 시간이 제일 기다려져요.', '밥그릇이 조금만 더 채워지면 좋겠어요.'],
+  },
+  veg: {
+    dog: ['장 보러 갈 때 채소 바구니를 들고 갈래요.', '브로콜리가 들어간 간식이 궁금해요.'],
+    cat: ['캣그라스 화분을 놓을 자리를 찾고 있어요.', '초록 잎사귀 냄새가 좋아요.'],
+  },
+  move: {
+    dog: ['비 온 뒤 산책길 지도를 잃어버렸어요.', '새 산책 코스를 같이 만들어 볼래요?'],
+    cat: ['사냥 놀이 코스를 그리고 있어요.', '깃털 낚싯대로 놀 시간이 기다려져요.'],
+  },
+  water: {
+    dog: ['물그릇을 새로 놓을 자리를 찾고 있어요.', '산책하고 나면 물이 제일 좋아요.'],
+    cat: ['흐르는 물을 한 번 마셔 보고 싶어요.', '물그릇이 자꾸 밀려서요.'],
+  },
+}
 
 export const ECON = {
   startBowls: 50,
